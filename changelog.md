@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [1.3.2] - 2026-12-02
+
+### Fixed
+
+- Update `anthropics/claude-code-action` to v1.0.291 with Claude Code 2.1.333. The Claude Code step now restores its own `GITHUB_OUTPUT` at session end and discards writes made by the skill.
+
+### Maintenance
+
+- Update the dependency maintenance workflow to use Skill to PR v1.3.1 and the release workflow to use `kitschpatrol/github-action-release` v3.0.5.
+- Update pnpm to 12.25.1, `@kitschpatrol/shared-config` to 8.15.0, and `@kitschpatrol/chagent` to 0.9.0. Adopt the shared CSpell defaults, remove the obsolete `unrs-resolver` build permission, and update the release-age exemption for `chagent`.
+
 ## [1.3.1] - 2026-11-19
 
 ### Fixed
@@ -134,3 +145,4 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 [1.2.1]: https://github.com/kitschpatrol/github-action-skill-to-pr/compare/v1.2.0...v1.2.1
 [1.3.0]: https://github.com/kitschpatrol/github-action-skill-to-pr/compare/v1.2.1...v1.3.0
 [1.3.1]: https://github.com/kitschpatrol/github-action-skill-to-pr/compare/v1.3.0...v1.3.1
+[1.3.2]: https://github.com/kitschpatrol/github-action-skill-to-pr/compare/v1.3.1...v1.3.2
