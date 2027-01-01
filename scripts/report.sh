@@ -8,8 +8,8 @@ if [[ "${STP_CONCLUSION:-}" != 'success' ]]; then
 	exit 1
 fi
 
-if [[ "$(git rev-parse HEAD)" != "$(cat "$STP_DIRECTORY/head")" ||
-"$(git symbolic-ref --quiet --short HEAD)" != "$(cat "$STP_DIRECTORY/base")" ]]; then
+if [[ "$(git rev-parse HEAD)" != "$(cat "$STP_DIRECTORY/head")"
+	|| "$(git symbolic-ref --quiet --short HEAD)" != "$(cat "$STP_DIRECTORY/base")" ]]; then
 	echo '::error::Claude changed HEAD or switched branches. Refusing to publish; inspect the workflow run.' >&2
 	exit 1
 fi
