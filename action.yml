@@ -107,6 +107,9 @@ runs:
         claude_code_oauth_token: ${{ steps.auth.outputs.oauth-token }}
         github_token: ${{ github.token }}
         allowed_bots: ${{ inputs.allowed-bots }}
+        # By default Claude Code has Claude sign PR descriptions, and so the report,
+        # with a "Generated with Claude Code" line. report.sh adds its own footer.
+        settings: '{"attribution": {"commit": "", "pr": ""}}'
         # Everything after the skill name is the skill's argument string, so the
         # unattended-run instructions ride in the system prompt instead.
         prompt: |
