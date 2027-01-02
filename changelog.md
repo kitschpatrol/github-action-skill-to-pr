@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [1.3.3] - 2027-01-01
+
+### Changed
+
+- Disable Claude Code's default commit and PR attribution and instruct Claude to omit AI attribution from reports. PR descriptions retain the footer linking to the skill's workflow run.
+
+### Maintenance
+
+- Update `anthropics/claude-code-action` to v1.0.298 with Claude Code 2.1.345 and `peter-evans/create-pull-request` to v8.1.5.
+- Update workflows to use `actions/setup-node` v7.2.0, `kitschpatrol/github-action-release-changelog` v3.0.1, `kitschpatrol/github-action-repo-sync` v5.0.9, and Skill to PR v1.3.2.
+- Pin `shfmt` to v3.15.0 in CI and correct the shell formatting in `scripts/report.sh` to pass the formatting check.
+- Update pnpm to 12.31.0, `@kitschpatrol/shared-config` to 8.16.0, and `@kitschpatrol/chagent` to 0.11.0. Pass the `ksc` lint and fix exclusions as a single comma-separated `--skip` value.
+- Migrate the ESLint 10 exception for `eslint-plugin-jsx-a11y` to a pnpm peer override, add scoped overrides for `glob` 15, and remove the obsolete release-age exemption for `chagent`.
+- Extend the license copyright year through 2027 to satisfy repository lint checks.
+
 ## [1.3.2] - 2026-12-02
 
 ### Fixed
@@ -146,3 +161,4 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 [1.3.0]: https://github.com/kitschpatrol/github-action-skill-to-pr/compare/v1.2.1...v1.3.0
 [1.3.1]: https://github.com/kitschpatrol/github-action-skill-to-pr/compare/v1.3.0...v1.3.1
 [1.3.2]: https://github.com/kitschpatrol/github-action-skill-to-pr/compare/v1.3.1...v1.3.2
+[1.3.3]: https://github.com/kitschpatrol/github-action-skill-to-pr/compare/v1.3.2...v1.3.3
