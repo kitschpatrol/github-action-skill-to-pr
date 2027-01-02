@@ -28,7 +28,7 @@ jobs:
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: 'pnpm'
@@ -44,9 +44,9 @@ jobs:
 
       - name: Lint shell scripts
         run: |
-          sudo apt-get update -q && sudo apt-get install -y -q shfmt
+          go install mvdan.cc/sh/v3/cmd/shfmt@v3.15.0
           shellcheck scripts/*.sh
-          shfmt -d -bn -sr -ci scripts
+          "$(go env GOPATH)/bin/shfmt" -d -bn -sr -ci scripts
 
       - name: Lint workflows
         run: |
